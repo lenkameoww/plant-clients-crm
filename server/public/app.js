@@ -35,7 +35,7 @@ const plantWrapper = document.querySelector(".plant-table-wrapper");
 // ==========================================
 // 2. БАЗА ДАННЫХ (ТЕПЕРЬ НА СЕРВЕРЕ) И ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
 // ==========================================
-const API_URL = "http://localhost:3000/api/customers";
+const API_URL = "/api/customers";
 
 let customers = [];
 let currentFilterStatus = "all";
