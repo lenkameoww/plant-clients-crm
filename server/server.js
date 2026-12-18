@@ -3,7 +3,7 @@ const cors = require('cors');
 const { DatabaseSync } = require('node:sqlite');
 const crypto = require('node:crypto');
 const path = require('path');
-
+const DB_PATH = process.env.DB_PATH || 'customers.db';
 const app = express();
 const PORT = process.env.PORT || 3000;
 
@@ -16,7 +16,7 @@ app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
 
 // Подключаемся к файлу базы данных. Если файла нет — он создастся.
-const db = new DatabaseSync('customers.db');
+const db = new DatabaseSync(DB_PATH);
 
 // Создаём таблицу, если её ещё нет
 db.exec(`
