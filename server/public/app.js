@@ -1,6 +1,4 @@
-// ==========================================
-// 1. ЭЛЕМЕНТЫ СТРАНИЦЫ
-// ==========================================
+// 1. ЭЛЕМЕНТЫ
 const modalOverlay = document.getElementById("modal-overlay");
 const btnOpenModal = document.getElementById("btn-open-modal");
 const btnCloseModal = document.getElementById("btn-close-modal");
@@ -32,15 +30,12 @@ const calcDiscount = document.getElementById("calc-discount");
 const discountText = document.getElementById("discount-text");
 const plantWrapper = document.querySelector(".plant-table-wrapper");
 
-// ==========================================
-// 2. БАЗА ДАННЫХ (ТЕПЕРЬ НА СЕРВЕРЕ) И ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
-// ==========================================
+// 2. БАЗА ДАННЫХ НА СЕРВЕРЕ (Railway / локальный node server.js)
 const API_URL = "/api/customers";
 
 let customers = [];
 let currentFilterStatus = "all";
 
-// Загрузка всех заказов с сервера
 const loadCustomers = async () => {
   try {
     const response = await fetch(API_URL);
@@ -49,11 +44,10 @@ const loadCustomers = async () => {
     renderCustomers();
   } catch (error) {
     console.error(error);
-    alert("Не удалось загрузить данные с сервера. Проверьте, запущен ли сервер (node server.js).");
+    alert("Не удалось загрузить данные с сервера. Проверьте, запущен ли сервер.");
   }
 };
 
-// Превращает "2026-12-11T15:30" в "11 декабря, 15:30"
 const formatDateTime = (dateTimeStr, showTime = false) => {
   if (!dateTimeStr) return "Не указана";
   const parts = dateTimeStr.split('T');
@@ -71,9 +65,7 @@ const formatDateTime = (dateTimeStr, showTime = false) => {
   return `${parseInt(day, 10)} ${mStr}`;
 };
 
-// ==========================================
-// 3. ЛОГИКА РАБОТЫ С РАСТЕНИЯМИ В ФОРМЕ
-// ==========================================
+// 3. ЛОГИКА РАБОТЫ С РАСТЕНИЯМИ
 const updatePlantNumbers = () => {
   const rows = plantList.querySelectorAll("tr");
   rows.forEach((row, index) => {
@@ -183,9 +175,7 @@ const calculateTotal = () => {
   }
 };
 
-// ==========================================
 // 4. МОДАЛЬНОЕ ОКНО
-// ==========================================
 const openModal = (isEdit = false) => {
   modalOverlay.classList.remove("hidden");
   if (!isEdit) {
@@ -226,9 +216,7 @@ const toggleDeliveryType = (type) => {
 };
 radioType.forEach(radio => radio.addEventListener("change", (e) => toggleDeliveryType(e.target.value)));
 
-// ==========================================
 // 5. СОХРАНЕНИЕ И УДАЛЕНИЕ ЗАКАЗА (ЧЕРЕЗ СЕРВЕР)
-// ==========================================
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
 
@@ -316,14 +304,12 @@ btnDeleteOrder.addEventListener("click", async () => {
   }
 });
 
-// ==========================================
 // 6. ОТРИСОВКА ТАБЛИЦЫ И ФИЛЬТРАЦИЯ
-// ==========================================
 const renderCustomers = () => {
   container.innerHTML = "";
   
   const totalAmount = customers.reduce((sum, c) => sum + c.amount, 0);
-  summaryInfo.textContent = `Клиентов: ${customers.length} | Сумма: ${totalAmount} ₽`;
+  summaryInfo.textContent = `Клиентов: ${customers.length} | Сумма: ${totalAmount}\u00A0₽`;
 
   const query = searchInput.value.toLowerCase().trim();
 
@@ -373,7 +359,7 @@ const renderCustomers = () => {
       const phone = customer.phone || "-";
       const pvz = customer.pvz || "-";
       const delPay = customer.deliveryPayment || "Не оплачено";
-      const delCost = customer.deliveryCost ? ` (${customer.deliveryCost} ₽)` : "";
+      const delCost = customer.deliveryCost ? ` (${customer.deliveryCost}\u00A0₽)` : "";
       
       deliveryHTML = `
         <strong>${company}</strong><br>
@@ -395,21 +381,19 @@ const renderCustomers = () => {
       : '<span class="payment-badge unpaid">Не оплачен</span>';
 
     tr.innerHTML = `
-      <td><strong>${customer.nickname}</strong></td>
-      <td style="font-size: 13px;">${plantsHTML}</td>
-      <td style="font-weight: bold; color: #2e7d32;">${customer.amount} ₽</td>
-      <td><span class="status-badge">${customer.status}</span></td>
-      <td>${paymentBadge}</td>
-      <td style="font-size: 12px; line-height: 1.4;">${deliveryHTML}</td>
-      <td style="font-size: 13px; font-weight: bold;">${transferDate}</td>
+      <td data-label="Никнейм"><strong>${customer.nickname}</strong></td>
+      <td data-label="Растения" style="font-size: 13px;">${plantsHTML}</td>
+      <td data-label="Сумма" style="font-weight: bold; color: #2e7d32;">${customer.amount}\u00A0₽</td>
+      <td data-label="Статус"><span class="status-badge">${customer.status}</span></td>
+      <td data-label="Оплата">${paymentBadge}</td>
+      <td data-label="Доставка" style="font-size: 12px; line-height: 1.4;">${deliveryHTML}</td>
+      <td data-label="Дата передачи" style="font-size: 13px; font-weight: bold;">${transferDate}</td>
     `;
     container.appendChild(tr);
   });
 };
 
-// ==========================================
-// 7. ОБРАБОТКА СОБЫТИЙ (ФИЛЬТРЫ, ПОИСК, РЕДАКТИРОВАНИЕ)
-// ==========================================
+// 7. ОБРАБОТКА СОБЫТИЙ
 filterBtns.forEach(btn => {
   btn.addEventListener("click", (e) => {
     filterBtns.forEach(b => b.classList.remove("active"));
@@ -445,7 +429,7 @@ const openEdit = (id) => {
   btnDeleteOrder.classList.remove("hidden"); 
   
   document.getElementById("input-nickname").value = customer.nickname;
-  document.getElementById("input-created").value = customer.createdAt || "";
+  document.getElementById("input-created").value = customer.createdAt ? customer.createdAt.slice(0, 16) : "";
   document.getElementById("input-paid").checked = customer.isPaid;
   document.getElementById("input-memo").checked = customer.isMemoOffered || false;
 
@@ -482,5 +466,4 @@ container.addEventListener("click", (e) => {
   }
 });
 
-// Стартовая загрузка данных с сервера
 loadCustomers();

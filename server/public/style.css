@@ -4,8 +4,9 @@ body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-
 .hidden { display: none !important; }
 
 /* --- Шапка и Фильтры --- */
-.header { display: flex; justify-content: space-between; align-items: center; padding: 12px 30px; background-color: #ffffff; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05); margin-bottom: 15px; }
+.header { display: flex; justify-content: space-between; align-items: center; padding: 12px 30px; background-color: #ffffff; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05); margin-bottom: 15px; gap: 15px; flex-wrap: wrap; }
 .header h1 { font-size: 20px; color: #2e7d32; }
+#summary-info { white-space: nowrap; }
 .btn { padding: 8px 16px; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: 600; transition: 0.2s; }
 .btn.primary { background-color: #2e7d32; color: white; }
 .btn.primary:hover { background-color: #1b5e20; }
@@ -29,16 +30,22 @@ body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-
 .extra-filters input[type="date"]:focus { border-color: #2e7d32; box-shadow: 0 0 5px rgba(46, 125, 50, 0.3); }
 
 /* --- Таблица заказов --- */
-.table-container { padding: 0 30px 30px; overflow-x: auto; }
+.table-container { padding: 0 30px 30px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .orders-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.05); font-size: 14px; }
 .orders-table th, .orders-table td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #eee; vertical-align: middle; }
 .orders-table th { background-color: #e8f5e9; color: #1b5e20; font-weight: 600; }
 .orders-table tbody tr { cursor: pointer; transition: background 0.2s; }
 .orders-table tbody tr:hover { background-color: #f0f8f0; }
-.status-badge { display: inline-block; padding: 3px 6px; border-radius: 4px; font-size: 12px; background: #e3f2fd; color: #1565c0; }
-.payment-badge { display: inline-block; padding: 3px 8px; border-radius: 12px; font-size: 12px; font-weight: 600; }
+.status-badge { display: inline-block; padding: 3px 6px; border-radius: 4px; font-size: 12px; background: #e3f2fd; color: #1565c0; white-space: nowrap; }
+.payment-badge { display: inline-block; padding: 3px 8px; border-radius: 12px; font-size: 12px; font-weight: 600; white-space: nowrap; }
 .payment-badge.paid { background-color: #e8f5e9; color: #2e7d32; }
 .payment-badge.unpaid { background-color: #f5f5f5; color: #757575; }
+.orders-table td[data-label="Сумма"],
+.orders-table td[data-label="Дата передачи"],
+.orders-table td[data-label="Статус"],
+.orders-table td[data-label="Оплата"] {
+  white-space: nowrap;
+}
 
 /* --- Пустое состояние --- */
 .empty-state { text-align: center; padding: 50px 20px; background: #fff; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 20px; }
@@ -49,7 +56,7 @@ body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-
 .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.5); display: flex; justify-content: center; align-items: center; z-index: 1000; backdrop-filter: blur(3px); padding: 15px; }
 .wide-modal { background-color: #ffffff; padding: 20px; border-radius: 12px; width: 100%; max-width: 950px; max-height: 95vh; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.2); display: flex; flex-direction: column; }
 .btn-close { position: absolute; top: 12px; right: 15px; background: none; border: none; font-size: 24px; cursor: pointer; color: #888; line-height: 1; z-index: 10; }
-.modal-content h2 { margin-bottom: 12px; color: #2e7d32; font-size: 18px; flex-shrink: 0; }
+.modal-content h2 { margin-bottom: 12px; color: #2e7d32; font-size: 18px; flex-shrink: 0; padding-right: 25px; }
 
 /* --- Формы --- */
 #customer-form { display: flex; flex-direction: column; flex: 1; min-height: 0; }
@@ -58,10 +65,10 @@ body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-
 
 .form-group { margin-bottom: 8px; display: flex; flex-direction: column; }
 .form-group label { margin-bottom: 3px; font-size: 12px; font-weight: 600; color: #555; }
-.form-group input[type="text"], .form-group input[type="tel"], .form-group input[type="date"], .form-group input[type="datetime-local"], .form-group input[type="number"], .form-group select { width: 100%; padding: 6px 8px; border: 1px solid #ccc; border-radius: 6px; font-family: inherit; font-size: 13px; }
+.form-group input[type="text"], .form-group input[type="tel"], .form-group input[type="date"], .form-group input[type="datetime-local"], .form-group input[type="number"], .form-group select { width: 100%; min-width: 0; padding: 6px 8px; border: 1px solid #ccc; border-radius: 6px; font-family: inherit; font-size: 13px; }
 .form-group input:focus, .form-group select:focus { outline: none; border-color: #2e7d32; }
 .form-row { display: flex; gap: 10px; }
-.form-row .form-group { flex: 1; }
+.form-row .form-group { flex: 1; min-width: 0; }
 
 /* --- Правая колонка (Растения) --- */
 .right-column .form-group { flex: 1; display: flex; flex-direction: column; min-height: 0; }
@@ -70,13 +77,213 @@ body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-
 .plant-table { width: 100%; border-collapse: collapse; }
 .plant-table th { text-align: left; font-size: 12px; color: #666; padding: 6px 8px; background: #f9f9f9; position: sticky; top: 0; z-index: 1; font-weight: normal; }
 .plant-table td { padding: 4px 6px; border-bottom: 1px solid #eee; }
-.plant-table input { width: 100%; padding: 5px 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; }
+.plant-table input { width: 100%; min-width: 0; padding: 5px 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; }
 .plant-table input:focus { border-color: #2e7d32; outline: none; }
 .btn-remove-plant { background: none; border: none; color: #c62828; font-size: 16px; cursor: pointer; line-height: 1; }
 
 /* --- Итоги и подвал --- */
 .calc-block { background: #f4f7f6; padding: 10px 12px; border-radius: 8px; border: 1px solid #ccc; flex-shrink: 0; margin-top: auto; }
-.calc-block p { margin: 0; }
+.calc-block p { margin: 0; white-space: nowrap; }
 
 .modal-footer { display: flex; gap: 10px; margin-top: 10px; padding-top: 10px; border-top: 1px solid #eee; flex-shrink: 0; }
 .radio-group { flex-direction: row; gap: 15px; }
+
+/* ==========================================
+   АДАПТИВНОСТЬ ДЛЯ ПЛАНШЕТОВ И ТЕЛЕФОНОВ
+   ========================================== */
+@media (max-width: 768px) {
+  /* Шапка в столбец */
+  .header {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px 14px;
+    text-align: center;
+    gap: 10px;
+  }
+  .header > div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: stretch;
+  }
+  #summary-info {
+    margin-right: 0 !important;
+    display: block;
+  }
+
+  /* Фильтры */
+  .filters-section {
+    padding: 0 14px 12px;
+  }
+  .status-filters {
+    gap: 6px;
+  }
+  .search-input {
+    width: 100%;
+    margin-bottom: 4px;
+    font-size: 16px; /* чтобы iOS не зумил при фокусе */
+  }
+  .filter-btn {
+    flex: 1 1 auto;
+    text-align: center;
+    padding: 6px 10px;
+  }
+  .extra-filters {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 10px 12px;
+  }
+  .extra-filters label {
+    margin-left: 0 !important;
+    justify-content: space-between;
+    width: 100%;
+  }
+  .extra-filters input[type="date"] {
+    flex: 1;
+    font-size: 16px;
+  }
+  #btn-reset-date {
+    width: 100%;
+    padding: 8px;
+  }
+
+  /* Таблица превращается в карточки */
+  .table-container {
+    padding: 0 12px 20px;
+  }
+  .orders-table {
+    background: transparent;
+    box-shadow: none;
+    border-radius: 0;
+  }
+  .orders-table thead {
+    display: none;
+  }
+  .orders-table, .orders-table tbody, .orders-table tr, .orders-table td {
+    display: block;
+    width: 100%;
+  }
+  .orders-table tbody tr {
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    border: 1px solid #eef2f0;
+    margin-bottom: 12px;
+    padding: 10px 14px;
+  }
+  .orders-table tbody tr:hover {
+    background: #fff;
+  }
+  .orders-table td {
+    padding: 6px 0;
+    border-bottom: 1px dashed #e8ece9;
+    text-align: left;
+  }
+  .orders-table td:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  .orders-table td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: #7a8a7e;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    margin-bottom: 2px;
+  }
+  .orders-table td[data-label="Сумма"] {
+    font-size: 16px !important;
+  }
+
+  /* Модальное окно на мобильных */
+  .modal-overlay {
+    padding: 8px;
+    align-items: flex-start;
+  }
+  .wide-modal {
+    max-width: 100%;
+    max-height: 94vh;
+    padding: 16px 14px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 8px 0;
+  }
+  #customer-form {
+    flex: none;
+    display: block;
+  }
+  .form-layout {
+    flex-direction: column;
+    gap: 12px;
+    overflow: visible;
+  }
+  .form-column {
+    width: 100%;
+  }
+  .form-row {
+    flex-direction: column;
+    gap: 0;
+  }
+  .form-group {
+    margin-bottom: 10px;
+  }
+  .form-group input,
+  .form-group select {
+    font-size: 16px; /* без авто-зума на iOS */
+    padding: 8px 10px;
+  }
+  .radio-group {
+    flex-direction: row !important;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+  .plant-table-wrapper {
+    flex: none;
+    max-height: 230px;
+    min-height: 100px;
+    overflow-y: auto;
+  }
+  .plant-table {
+    table-layout: fixed;
+  }
+  .plant-table th:nth-child(1) { width: 24px !important; }
+  .plant-table th:nth-child(3) { width: 52px !important; }
+  .plant-table th:nth-child(4) { width: 78px !important; }
+  .plant-table th:nth-child(5) { width: 26px !important; }
+  .plant-table th, .plant-table td {
+    padding: 4px 3px;
+  }
+  .plant-table input {
+    font-size: 14px;
+    padding: 5px 4px;
+  }
+  .calc-block {
+    margin-top: 8px;
+    padding: 8px 10px;
+  }
+  .calc-block p:first-child {
+    font-size: 16px !important;
+  }
+  .modal-footer {
+    flex-direction: column-reverse;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .modal-footer .btn {
+    width: 100%;
+    padding: 10px 14px;
+  }
+}
+
+@media (max-width: 420px) {
+  .filter-btn {
+    font-size: 12px;
+    padding: 5px 8px;
+  }
+  .wide-modal {
+    padding: 14px 10px;
+  }
+}
